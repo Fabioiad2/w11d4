@@ -4,8 +4,8 @@ import NewsApi from "./newsApi";
 
 export const store = configureStore({
     reducer: {
-        salvate,
         [NewsApi.reducerPath]: NewsApi.reducer,
+        salvate:salvate
     },
     middleware: (getDefaultMiddleware) =>
         getDefaultMiddleware().concat(NewsApi.middleware),

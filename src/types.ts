@@ -5,4 +5,8 @@
        summary: string
        published_at: string
    }
+
+   export interface RootState {
+       salvate: NewsItem[]
+   }
    

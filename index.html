@@ -1,10 +1,25 @@
 <!doctype html>
-<html lang="en">
+<html lang="it" data-bs-theme="light">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>w11d4</title>
+    <title>📰 News App</title>
+    <script>
+      // Applica il tema salvato prima del rendering (niente flash bianco)
+      (function () {
+        try {
+          var saved = localStorage.getItem('newsapp-theme')
+          var theme =
+            saved === 'light' || saved === 'dark'
+              ? saved
+              : window.matchMedia('(prefers-color-scheme: dark)').matches
+                ? 'dark'
+                : 'light'
+          document.documentElement.setAttribute('data-bs-theme', theme)
+        } catch (e) {}
+      })()
+    </script>
   </head>
   <body>
     <div id="root"></div>
