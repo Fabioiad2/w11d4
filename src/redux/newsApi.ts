@@ -8,10 +8,13 @@ const NewsApi = createApi({
     }),
     endpoints: (builder)=>({
         getNews: builder.query<NewsItem[],void>({
-            query: ()=> "blog",
+            query: ()=> "blogs",
             transformResponse: (data: { results: NewsItem[] }) => data.results
-        })
+        }),
+        getNewsId: builder.query<NewsItem, string>({
+            query: (id) => `blogs/${id}`,
+        }),
     })
 })
-export const { useGetNewsQuery } = NewsApi
+export const { useGetNewsQuery, useGetNewsIdQuery } = NewsApi
 export default NewsApi
